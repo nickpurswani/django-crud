@@ -1,0 +1,56 @@
+{% extends 'task/base.html' %} {% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>My Tasks</h1>
+    <a href="{% url 'task_create' %}" class="btn btn-primary">Add New Task</a>
+</div>
+
+{% if tasks %}
+<div class="row">
+    {% for task in tasks %}
+    <div class="col-md-6 col-lg-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    {{ task.title }} {% if task.completed %}
+                    <span class="badge bg-success ms-2">Completed</span>
+                    {% endif %}
+                </h5>
+                <p class="card-text">{{ task.description|truncatewords:10 }}</p>
+                <p class="card-text">
+                    <small class="text-muted">
+                        Priority:
+                        <span class="badge bg-secondary"
+                            >{{ task.get_priority_display }}</span
+                        ><br />
+                        Created: {{ task.created_at|date:"M d, Y" }}
+                    </small>
+                </p>
+                <div class="btn-group" role="group">
+                    <a
+                        href="{% url 'task_detail' task.pk %}"
+                        class="btn btn-sm btn-outline-primary"
+                        >View</a
+                    >
+                    <a
+                        href="{% url 'task_update' task.pk %}"
+                        class="btn btn-sm btn-outline-secondary"
+                        >Edit</a
+                    >
+                    <a
+                        href="{% url 'task_delete' task.pk %}"
+                        class="btn btn-sm btn-outline-danger"
+                        >Delete</a
+                    >
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center mt-5">
+    <h3>No tasks yet!</h3>
+    <p>Create your first task to get started.</p>
+    <a href="{% url 'task_create' %}" class="btn btn-primary">Create Task</a>
+</div>
+{% endif %} {% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'task/base.html' %} {% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <h3>{{ task.title }}</h3>
+                {% if task.completed %}
+                <span class="badge bg-success">Completed</span>
+                {% else %}
+                <span class="badge bg-warning">Pending</span>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <p><strong>Description:</strong></p>
+                <p>{{ task.description|default:"No description provided." }}</p>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p>
+                            <strong>Priority:</strong>
+                            <span class="badge bg-secondary"
+                                >{{ task.get_priority_display }}</span
+                            >
+                        </p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p>
+                            <strong>Status:</strong>
+                            {% if task.completed %}
+                            <span class="text-success">Completed</span>
+                            {% else %}
+                            <span class="text-warning">Pending</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <hr />
+
+                <p>
+                    <strong>Created:</strong> {{ task.created_at|date:"F d, Y
+                    g:i A" }}
+                </p>
+                <p>
+                    <strong>Last Updated:</strong> {{ task.updated_at|date:"F d,
+                    Y g:i A" }}
+                </p>
+
+                <div class="mt-4">
+                    <a
+                        href="{% url 'task_update' task.pk %}"
+                        class="btn btn-primary"
+                        >Edit Task</a
+                    >
+                    <a
+                        href="{% url 'task_delete' task.pk %}"
+                        class="btn btn-danger"
+                        >Delete Task</a
+                    >
+                    <a href="{% url 'task_list' %}" class="btn btn-secondary"
+                        >Back to List</a
+                    >
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
